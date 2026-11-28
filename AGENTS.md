@@ -20,9 +20,10 @@ Follow [`GROK.md`](GROK.md) for this repository. That file is the Grok Build ins
 |---|---|
 | [`GROK.md`](GROK.md) | Full Build rules, layout, commands, contracts |
 | [`AGENTS.md`](AGENTS.md) | This file — short always-on gate |
-| [`.cursor/skills/`](.cursor/skills/) | On-demand workflows (TDD gate, bot_files ingest, SITL accept, PX4 contracts) |
-| [`.cursor/agents/`](.cursor/agents/) | Task subagents for Build workstreams |
-| [`agent_prompts/`](agent_prompts/) | **Grok Bot** paste profiles (research roster). Not Cursor agents — do not merge or duplicate them here |
+| [`.cursor/skills/`](.cursor/skills/) | On-demand workflows (Build + research) |
+| [`.cursor/agents/`](.cursor/agents/) | Task subagents (Build + research mirrors) |
+| [`.cursor/rules/`](.cursor/rules/) | Path-glob rules (auto when matching files are in context) |
+| [`agent_prompts/`](agent_prompts/) | **Grok Bot** paste profiles — source for Bot UI; Cursor agents adapt the same jobs to this repo’s paths without replacing these files |
 | [`bot_files/`](bot_files/) | Normative Bot contracts once copied into this repo |
 | [`.grok/rules/`](.grok/rules/) | Existing Grok rules (`bot-files`, `obsidian`) — still authoritative for those topics |
 
@@ -30,16 +31,43 @@ Read product/safety specs in [`agent_prompts/_shared/`](agent_prompts/_shared/) 
 
 ## Skills (invoke when relevant)
 
+**Build**
+
 - `/python-tdd-check` — failing pytest first, then implement, then `make check`
 - `/bot-files-ingest` — process `var/bot_files-pending` / delta output
 - `/sitl-acceptance` — live `make accept` against SITL (not a unit-test substitute)
 - `/px4-contract-edit` — Offboard / actuator / param doc changes without inventing params
 
+**Research / bring-up**
+
+- `/refresh-bom` — live $500 BOM refresh (`bom/current.csv`, `bom/cap.md`)
+- `/faa-rules-snapshot` — recreational rules note with primary URLs (not legal advice)
+- `/hardware-bringup` — wiring + first-flight cards (maiden pump disconnected)
+
 ## Agents (delegate via Task)
+
+**Build**
 
 - `mission-backend` — FastAPI GCS, Mission FSM, FakeVehicle tests
 - `vision` — injector, class map, weeds dataset (no auto-download)
 - `sitl-harness` — compose, accept harness, loop contracts
 - `bot-files` — ingest and implement Bot contract deltas
+- `dashboard` — Vite/React GCS UI (select ≠ confirm)
+
+**Research** (mirrors Grok Bot roster; prefer readonly where noted)
+
+- `parts` — $500 BOM / vendors (no checkout)
+- `faa` — US hobby backyard rules watcher (not legal advice)
+- `hardware` — wiring and first-flight cards (do not arm)
+
+## Path-glob rules (`.cursor/rules/`)
+
+| Rule | Globs (summary) |
+|---|---|
+| `bot-files.mdc` | `bot_files/**`, delta script |
+| `mission-safety.mdc` | `src/weed_spray/backend/**` |
+| `vision-classes.mdc` | `src/weed_spray/vision/**`, `weeds/**` |
+| `dashboard.mdc` | `dashboard/**` |
+| `px4-contracts.mdc` | `bot_files/px4_*.md`, `px4/**`, vehicle/harness |
 
 Do not start unless asked: YOLO training, companion Pi image, live accept against PX4, wiki ingest, Gazebo lidar profile.

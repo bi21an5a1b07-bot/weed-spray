@@ -8,8 +8,9 @@ drone_control/
   GROK.md                   # Grok Build instructions (read this)
   AGENTS.md                 # Cursor / agent entry point (pointer to GROK.md + skills/agents)
   .cursor/
-    skills/                 # on-demand Build workflows (TDD, bot_files, accept, PX4)
-    agents/                 # Task subagents (mission-backend, vision, sitl-harness, bot-files)
+    skills/                 # on-demand workflows (TDD, bot_files, accept, PX4, BOM, FAA, bring-up)
+    agents/                 # Task subagents (Build + parts/faa/hardware/dashboard)
+    rules/                  # path-glob .mdc (mission safety, vision, dashboard, PX4, bot_files)
   Makefile                  # sitl / backend / vision / dashboard / accept / lint / check
   README.md                 # project front door (what, run, safety)
   docs/                     # this documentation
