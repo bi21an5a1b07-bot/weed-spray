@@ -6,7 +6,10 @@ drone_control/
   mise.toml                 # pin python 3.11, uv, node 26, github-cli 2
   pyproject.toml            # uv package + [tool.ruff] + pytest
   GROK.md                   # Grok Build instructions (read this)
-  AGENTS.md                 # pointer to GROK.md (auto-loaded by Grok TUI)
+  AGENTS.md                 # Cursor / agent entry point (pointer to GROK.md + skills/agents)
+  .cursor/
+    skills/                 # on-demand Build workflows (TDD, bot_files, accept, PX4)
+    agents/                 # Task subagents (mission-backend, vision, sitl-harness, bot-files)
   Makefile                  # sitl / backend / vision / dashboard / accept / lint / check
   README.md                 # project front door (what, run, safety)
   docs/                     # this documentation
