@@ -6,7 +6,17 @@ drone_control/
   mise.toml                 # pin python 3.11, uv, node 26, github-cli 2
   pyproject.toml            # uv package + [tool.ruff] + pytest
   GROK.md                   # Grok Build instructions (read this)
-  AGENTS.md                 # pointer to GROK.md (auto-loaded by Grok TUI)
+  AGENTS.md                 # Cursor / agent entry point (pointer to GROK.md + skills/agents)
+  .cursor/
+    skills/                 # Build + research + factory (incl. formal/bombadil/release)
+    agents/                 # Build + research (weeds/px4/parts/faa/…) + factory roles
+    rules/                  # path-glob .mdc + factory-inner-loop
+  docs/software-factory.md  # Poteto-pyramid factory
+  docs/feature-map.md       # operator feature map
+  docs/release-factory.md   # release outer loop + merge policy
+  docs/formal-verification.md
+  docs/bombadil.md
+  formal/                   # TLA+ / Lean scaffolding (not in make check yet)
   Makefile                  # sitl / backend / vision / dashboard / accept / lint / check
   README.md                 # project front door (what, run, safety)
   docs/                     # this documentation

@@ -21,5 +21,10 @@ Start at the repo [`README.md`](../README.md). Normative product rules live in `
 | [Dashboard](dashboard.md) | Vite UI on `:8080` |
 | [Repository layout](repository-layout.md) | Tree of the git repo |
 | [Environment](environment.md) | `WEED_*` settings |
+| [Software factory](software-factory.md) | Poteto-pyramid Cursor factory |
+| [Feature map](feature-map.md) | Operator features for agent verification |
+| [Release factory](release-factory.md) | Release trigger + auto-merge allow/deny |
+| [Formal verification](formal-verification.md) | TLA+/Lean scaffolding (`formal/`) |
+| [Bombadil UI fuzz](bombadil.md) | Dashboard property-fuzz scaffolding |
 
 Repo root: `/home/behmann/src/grok/drone_control`.
