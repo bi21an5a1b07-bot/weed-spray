@@ -13,6 +13,7 @@ Follow [`GROK.md`](GROK.md) for this repository. That file is the Grok Build ins
 - New/changed `bot_files/`: follow [`.grok/rules/bot-files.md`](.grok/rules/bot-files.md) (`scripts/bot_files_delta.py`).
 - YOLO classes: `dandelion=0`, `clover=1`, `thistle=2`, `mallow=3`. Never renumber 0/1/2. Never auto-download weed archives.
 - Obsidian: follow the vault-root `Grok.md`. Problem/solution inbox is `1 - Rough Notes`.
+- Prefer promoting agent corrections into **deterministic checks** (see [`docs/software-factory.md`](docs/software-factory.md)) over growing this file.
 
 ## Cursor project layout
 
@@ -20,9 +21,11 @@ Follow [`GROK.md`](GROK.md) for this repository. That file is the Grok Build ins
 |---|---|
 | [`GROK.md`](GROK.md) | Full Build rules, layout, commands, contracts |
 | [`AGENTS.md`](AGENTS.md) | This file — short always-on gate |
-| [`.cursor/skills/`](.cursor/skills/) | On-demand workflows (Build + research) |
-| [`.cursor/agents/`](.cursor/agents/) | Task subagents (Build + research mirrors) |
-| [`.cursor/rules/`](.cursor/rules/) | Path-glob rules (auto when matching files are in context) |
+| [`docs/software-factory.md`](docs/software-factory.md) | Poteto-pyramid factory setup (inner/outer loop) |
+| [`docs/feature-map.md`](docs/feature-map.md) | Operator feature map for verification |
+| [`.cursor/skills/`](.cursor/skills/) | On-demand workflows (Build + research + factory) |
+| [`.cursor/agents/`](.cursor/agents/) | Task subagents (Build + research + factory) |
+| [`.cursor/rules/`](.cursor/rules/) | Path-glob + factory inner-loop rules |
 | [`agent_prompts/`](agent_prompts/) | **Grok Bot** paste profiles — source for Bot UI; Cursor agents adapt the same jobs to this repo’s paths without replacing these files |
 | [`bot_files/`](bot_files/) | Normative Bot contracts once copied into this repo |
 | [`.grok/rules/`](.grok/rules/) | Existing Grok rules (`bot-files`, `obsidian`) — still authoritative for those topics |
@@ -37,6 +40,11 @@ Read product/safety specs in [`agent_prompts/_shared/`](agent_prompts/_shared/) 
 - `/bot-files-ingest` — process `var/bot_files-pending` / delta output
 - `/sitl-acceptance` — live `make accept` against SITL (not a unit-test substitute)
 - `/px4-contract-edit` — Offboard / actuator / param doc changes without inventing params
+
+**Factory** (Lauren Tan / Poteto pyramid)
+
+- `/promote-correction` — correction → lint/test/API before new AGENTS prose
+- `/runtime-verify` — feature-map verify + `make check` (+ optional live evidence)
 
 **Research / bring-up**
 
@@ -54,20 +62,27 @@ Read product/safety specs in [`agent_prompts/_shared/`](agent_prompts/_shared/) 
 - `bot-files` — ingest and implement Bot contract deltas
 - `dashboard` — Vite/React GCS UI (select ≠ confirm)
 
+**Factory**
+
+- `factory-gardener` — promote corrections; clean workarounds agents copy
+- `verifier` — evidence against feature map (`make check` / optional live)
+- `factory-orchestrator` — outer-loop batches; **no** auto-merge of spray/safety
+
 **Research** (mirrors Grok Bot roster; prefer readonly where noted)
 
 - `parts` — $500 BOM / vendors (no checkout)
 - `faa` — US hobby backyard rules watcher (not legal advice)
 - `hardware` — wiring and first-flight cards (do not arm)
 
-## Path-glob rules (`.cursor/rules/`)
+## Path-glob / factory rules (`.cursor/rules/`)
 
-| Rule | Globs (summary) |
+| Rule | When |
 |---|---|
 | `bot-files.mdc` | `bot_files/**`, delta script |
 | `mission-safety.mdc` | `src/weed_spray/backend/**` |
 | `vision-classes.mdc` | `src/weed_spray/vision/**`, `weeds/**` |
 | `dashboard.mdc` | `dashboard/**` |
 | `px4-contracts.mdc` | `bot_files/px4_*.md`, `px4/**`, vehicle/harness |
+| `factory-inner-loop.mdc` | Correcting agents / reviewing agent PRs (description match) |
 
-Do not start unless asked: YOLO training, companion Pi image, live accept against PX4, wiki ingest, Gazebo lidar profile.
+Do not start unless asked: YOLO training, companion Pi image, live accept against PX4, wiki ingest, Gazebo lidar profile, outer-loop auto-merge of flight/pump PRs.

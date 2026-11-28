@@ -21,5 +21,7 @@ Start at the repo [`README.md`](../README.md). Normative product rules live in `
 | [Dashboard](dashboard.md) | Vite UI on `:8080` |
 | [Repository layout](repository-layout.md) | Tree of the git repo |
 | [Environment](environment.md) | `WEED_*` settings |
+| [Software factory](software-factory.md) | Poteto-pyramid Cursor factory (initial setup) |
+| [Feature map](feature-map.md) | Operator features for agent verification |
 
 Repo root: `/home/behmann/src/grok/drone_control`.
