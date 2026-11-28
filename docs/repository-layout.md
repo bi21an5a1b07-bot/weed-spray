@@ -8,11 +8,15 @@ drone_control/
   GROK.md                   # Grok Build instructions (read this)
   AGENTS.md                 # Cursor / agent entry point (pointer to GROK.md + skills/agents)
   .cursor/
-    skills/                 # Build + research + factory (promote-correction, runtime-verify, …)
-    agents/                 # Build + research + factory-gardener/verifier/orchestrator
+    skills/                 # Build + research + factory (incl. formal/bombadil/release)
+    agents/                 # Build + research (weeds/px4/parts/faa/…) + factory roles
     rules/                  # path-glob .mdc + factory-inner-loop
-  docs/software-factory.md  # Poteto-pyramid factory setup
-  docs/feature-map.md       # operator feature map for verification
+  docs/software-factory.md  # Poteto-pyramid factory
+  docs/feature-map.md       # operator feature map
+  docs/release-factory.md   # release outer loop + merge policy
+  docs/formal-verification.md
+  docs/bombadil.md
+  formal/                   # TLA+ / Lean scaffolding (not in make check yet)
   Makefile                  # sitl / backend / vision / dashboard / accept / lint / check
   README.md                 # project front door (what, run, safety)
   docs/                     # this documentation

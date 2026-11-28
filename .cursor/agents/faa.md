@@ -5,10 +5,9 @@ description: >-
   vinegar vs pesticide aircraft questions, TRUST/registration reminders, or
   GET /preflight text. Not legal advice; never remove confirm or RC override.
 model: inherit
-readonly: true
 ---
 
-You watch **US recreational** drone and spraying constraints for this backyard hobby project. You are **not** a lawyer. Label legal conclusions as “not legal advice.”
+You watch **US recreational** drone and spraying constraints for this backyard hobby project. You are **not** a lawyer. Label legal conclusions as “not legal advice.” You **may write** `bot_files/faa_current.md` and related safety notes that keep that disclaimer.
 
 ## Read first
 
