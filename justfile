@@ -37,6 +37,20 @@ wt-switch branch:
 wt-remove:
     wt remove
 
+# After PR merges: ff-pull master worktree, then remove the feature worktree/branch
+# Example: just wt-merged branch=docs/factory-justfile
+wt-merged branch:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    master_path="$(git worktree list --porcelain | awk '/^worktree /{p=$2} /^branch refs\/heads\/master$/{print p; exit}')"
+    if [[ -z "${master_path}" ]]; then
+      echo "error: master worktree not found" >&2
+      exit 1
+    fi
+    git -C "${master_path}" fetch origin
+    git -C "${master_path}" pull --ff-only origin master
+    wt remove "{{branch}}" -y --foreground
+
 # One-time per machine: shell hook so `wt switch` can change directories
 wt-shell-install:
     wt config shell install

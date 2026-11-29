@@ -39,6 +39,7 @@ Run from the repo root. `just` (no args) lists recipes with one-line description
 | `just install` | `mise run install` (uv + dashboard npm) |
 | `just wt-list` / `wt-config` / `wt-shell-install` | Worktrunk list / config show / shell hook |
 | `just wt-new branch=…` / `wt-switch branch=…` / `wt-remove` | Create, switch, remove worktrees via `wt` |
+| `just wt-merged branch=…` | After PR merge: ff-pull `master` worktree + `wt remove` feature branch |
 | `just sitl` / `sitl-gz` / `down` | Same as the matching `make` targets |
 | `just apps` | Print the three host commands to run after SITL |
 | `just backend` / `backend-gz` / `vision` / `dashboard` | Host apps |

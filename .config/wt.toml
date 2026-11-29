@@ -40,6 +40,8 @@ apps = "just apps"
 sitl = "just sitl"
 down = "just down"
 accept = "just accept"
+# After GitHub merge: just wt-merged branch=<feature-branch>
+merged = "just wt-merged branch={{ args }}"
 
 # Large / machine-local paths not worth copying into new worktrees.
 [step.copy-ignored]

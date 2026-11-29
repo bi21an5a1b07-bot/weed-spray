@@ -70,16 +70,37 @@ Do **not** auto-start `just sitl` / host apps from hooks: SIH and Gazebo use hos
 
 ```bash
 wt list                          # status across worktrees
-wt switch master                 # cd to existing
+wt switch master                 # cd to existing (pull/status only — do not edit here)
 wt switch -c feat/my-change      # create branch + worktree + pre-start hooks
 wt switch pr:71                  # check out a GitHub PR’s branch
 wt check                         # alias → just check
 wt remove                        # remove current worktree/branch when done (after merge)
 ```
 
-`just` mirrors a few of these: `just wt-list`, `just wt-new branch=…` (see [cli.md](cli.md)).
+`just` mirrors a few of these: `just wt-list`, `just wt-new branch=…`, `just wt-merged branch=…` (see [cli.md](cli.md)).
 
 Factory / verify flow is unchanged once you are inside a worktree — see [factory.md](factory.md).
+
+## Never edit on master
+
+Project rule (always on): [`.agents/rules/worktrees.md`](../.agents/rules/worktrees.md).
+
+- The `master` worktree is **ff-pull / reference only** — no commits, no working-tree edits.
+- All changes use a named branch + worktree: `feat/`, `fix/`, `docs/`, `chore/`, `faa/` (directory = `{{ branch | sanitize }}`).
+- If an agent is on `master` and needs to edit: create `wt switch -c <branch>`, move the workspace there, then continue.
+
+## After a PR merges
+
+As soon as GitHub shows the PR merged into `master`:
+
+```bash
+just wt-merged branch=<merged-branch>
+# e.g. just wt-merged branch=docs/factory-justfile
+```
+
+That fast-forward pulls the `master` worktree from `origin/master`, then runs `wt remove <branch>` so the feature worktree and branch are gone (commits already on master).
+
+Do not leave merged feature worktrees on disk. Do not start the next change on `master` — open a new named worktree.
 
 ## Safety notes
 
