@@ -1,6 +1,6 @@
 # Agent notes (weed-spray)
 
-Follow [`GROK.md`](GROK.md) for this repository. That file is the Grok Build instruction set and wins on product/safety detail. This file is the always-on Cursor / agent entry point.
+Follow [`GROK.md`](GROK.md) for this repository. That file is the Grok Build instruction set and wins on product/safety detail. This file is the always-on Cursor / Codex / shared agent entry point. Claude: [`CLAUDE.md`](CLAUDE.md). Gemini: [`GEMINI.md`](GEMINI.md). Multi-tool layout: [`docs/agent-tooling.md`](docs/agent-tooling.md).
 
 ## Non-negotiables
 
@@ -16,23 +16,27 @@ Follow [`GROK.md`](GROK.md) for this repository. That file is the Grok Build ins
 - Prefer promoting agent corrections into **deterministic checks** (see [`docs/software-factory.md`](docs/software-factory.md)) over growing this file.
 - Release factory auto-merge never covers pump/confirm/Offboard/PX4 safety paths ([`docs/release-factory.md`](docs/release-factory.md)).
 
-## Cursor project layout
+## Shared layout (single source of truth)
 
 | Path | Role |
 |---|---|
 | [`GROK.md`](GROK.md) | Full Build rules, layout, commands, contracts |
 | [`AGENTS.md`](AGENTS.md) | This file — short always-on gate |
+| [`CLAUDE.md`](CLAUDE.md) / [`GEMINI.md`](GEMINI.md) | Thin tool entry points → this file + GROK.md |
+| [`.agents/skills/`](.agents/skills/) | **Canonical** on-demand workflows |
+| [`.agents/agents/`](.agents/agents/) | **Canonical** Task / subagent prompts |
+| [`.agents/rules/`](.agents/rules/) | **Canonical** path-scoped rule bodies |
+| [`.cursor/`](.cursor/), [`.claude/`](.claude/), [`.gemini/`](.gemini/), [`.grok/`](.grok/), [`.codex/`](.codex/) | Thin adapters (symlinks + generated rules) |
 | [`docs/software-factory.md`](docs/software-factory.md) | Poteto-pyramid factory (inner/outer loop) |
 | [`docs/feature-map.md`](docs/feature-map.md) | Operator feature map for verification |
 | [`docs/release-factory.md`](docs/release-factory.md) | Release trigger + auto-merge allow/deny |
 | [`docs/formal-verification.md`](docs/formal-verification.md) / [`formal/`](formal/) | TLA+/Lean scaffolding |
 | [`docs/bombadil.md`](docs/bombadil.md) | UI property fuzz scaffolding |
-| [`.cursor/skills/`](.cursor/skills/) | On-demand workflows |
-| [`.cursor/agents/`](.cursor/agents/) | Task subagents |
-| [`.cursor/rules/`](.cursor/rules/) | Path-glob + factory inner-loop rules |
-| [`agent_prompts/`](agent_prompts/) | **Grok Bot** paste profiles — Cursor agents adapt the same jobs to this repo |
+| [`agent_prompts/`](agent_prompts/) | **Grok Bot** paste profiles — IDE agents adapt the same jobs to this repo |
 | [`bot_files/`](bot_files/) | Normative Bot contracts once copied into this repo |
-| [`.grok/rules/`](.grok/rules/) | Existing Grok rules (`bot-files`, `obsidian`) |
+| [`.grok/rules/`](.grok/rules/) | Grok-native rules (`bot-files`, `obsidian`) |
+
+Edit skills/agents under `.agents/` only. Edit shared rules under `.agents/rules/`, then `make agent-rules` (or `uv run python scripts/sync_agent_rules.py`). See [`docs/agent-tooling.md`](docs/agent-tooling.md).
 
 Read product/safety specs in [`agent_prompts/_shared/`](agent_prompts/_shared/) and human docs in [`docs/README.md`](docs/README.md).
 
@@ -60,7 +64,7 @@ Read product/safety specs in [`agent_prompts/_shared/`](agent_prompts/_shared/) 
 - `/hardware-bringup` — wiring + first-flight cards
 - `/weed-dataset-survey` — sources/labels; no auto-download
 
-## Agents (delegate via Task)
+## Agents (delegate via Task / subagents)
 
 **Build**
 
@@ -84,15 +88,15 @@ Read product/safety specs in [`agent_prompts/_shared/`](agent_prompts/_shared/) 
 - `weeds` — dataset sources / labeling research (no auto-download)
 - `px4` — PX4/MAVLink research (sourced params only)
 
-## Path-glob / factory rules (`.cursor/rules/`)
+## Path-glob / factory rules (`.agents/rules/` → vendor adapters)
 
 | Rule | When |
 |---|---|
-| `bot-files.mdc` | `bot_files/**`, delta script |
-| `mission-safety.mdc` | `src/weed_spray/backend/**` |
-| `vision-classes.mdc` | `src/weed_spray/vision/**`, `weeds/**` |
-| `dashboard.mdc` | `dashboard/**` |
-| `px4-contracts.mdc` | `bot_files/px4_*.md`, `px4/**`, vehicle/harness |
-| `factory-inner-loop.mdc` | Correcting agents / reviewing agent PRs |
+| `bot-files` | `bot_files/**`, delta script |
+| `mission-safety` | `src/weed_spray/backend/**` |
+| `vision-classes` | `src/weed_spray/vision/**`, `weeds/**` |
+| `dashboard` | `dashboard/**` |
+| `px4-contracts` | `bot_files/px4_*.md`, `px4/**`, vehicle/harness |
+| `factory-inner-loop` | Correcting agents / reviewing agent PRs |
 
 Do not start unless asked: YOLO training, companion Pi image, live accept against PX4, wiki ingest, Gazebo lidar profile, Bombadil/TLC/Lean host installs, release auto-merge outside the allowlist.

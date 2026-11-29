@@ -1,8 +1,8 @@
 ---
 description: >-
   Software-factory inner loop (Lauren Tan / Poteto pyramid): when correcting
-  agents, reviewing agent PRs, or adding AGENTS.md lines — prefer deterministic
-  checks and API constraints first.
+  agents, reviewing agent PRs, or adding AGENTS.md lines — prefer
+  deterministic checks and API constraints first.
 alwaysApply: false
 ---
 

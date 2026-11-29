@@ -63,6 +63,7 @@ How to ingest a pending delta: [`.grok/rules/bot-files.md`](.grok/rules/bot-file
 | `tests/` | pytest + `FakeVehicle` — **no live PX4** |
 | `compose.yaml` | PX4 SIH + MediaMTX + ffmpeg only |
 | `bot_files/` | Normative Bot contracts |
+| `.agents/` | Shared skills/agents/rules (Cursor/Claude/Codex/Gemini/Grok adapters) — [`docs/agent-tooling.md`](docs/agent-tooling.md) |
 | `mise.toml` | Pin Python 3.11, uv, Node 26, github-cli 2 |
 | `docs/` | Human docs; [`docs/code-reference.md`](docs/code-reference.md) for functions |
 

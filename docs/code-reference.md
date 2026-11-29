@@ -689,3 +689,29 @@ Copy pairs. Skip existing unless `--force`. Return 2 if no boxed stills.
 ### `main(argv=None) -> int`
 
 CLI. `--source` default `backyard_weeds`.
+
+---
+
+## `scripts/sync_agent_rules.py`
+
+Generate Cursor (`.mdc`) and Claude (`.md`) rule adapters from shared `.agents/rules/*.md`. Skills/agents are not copied — vendor dirs symlink to `.agents/`. See [agent-tooling.md](agent-tooling.md).
+
+### `SharedRule`
+
+Frozen dataclass: `name`, `description`, `globs`, `always_apply`, `body`.
+
+### `parse_shared_rule(path) -> SharedRule`
+
+Parse limited YAML frontmatter (`description`, `globs` list, `alwaysApply`) plus markdown body.
+
+### `generate_cursor_rule(rule) -> str` / `generate_claude_rule(rule) -> str`
+
+Render Cursor `globs:` / `alwaysApply:` `.mdc` text, or Claude `paths:` `.md` text.
+
+### `sync_rules(*, shared_dir, cursor_dir, claude_dir) -> list[Path]`
+
+Write one Cursor + one Claude adapter per shared rule. Raises `FileNotFoundError` if `shared_dir` is missing.
+
+### `main(argv=None) -> int`
+
+CLI. Default dirs are repo `.agents/rules`, `.cursor/rules`, `.claude/rules`. `--check` exits 1 when on-disk adapters drift from shared sources.

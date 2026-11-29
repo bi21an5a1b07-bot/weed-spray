@@ -9,7 +9,7 @@ WeedSpray’s Cursor Project scaffolding follows Lauren Tan’s “Poteto pyrami
 | **Codebase** | APIs / layout that make wrong code hard to write | Mission FSM, frozen class map, `FakeVehicle`, `bot_files/` contracts |
 | **Static analysis** | Lints, types, compilers, tests, CI | `make check` (ruff + format --check + pytest), TDD, dashboard TS build |
 | **Verification** | Runtime + formal + UI property fuzz | Feature map + `/runtime-verify`; [formal-verification.md](formal-verification.md); [bombadil.md](bombadil.md); live accept when asked |
-| **Prose** | Rules, skills, `AGENTS.md` for judgment only | `.cursor/rules`, `.cursor/skills` — promote corrections into checks |
+| **Prose** | Rules, skills, `AGENTS.md` for judgment only | `.agents/rules`, `.agents/skills` (vendor adapters under `.cursor/` etc.) — promote corrections into checks |
 | **Human review** | Look at verification artifacts last | Always for spray/safety; see [release-factory.md](release-factory.md) deny list |
 
 ## Inner loop (do this first)
