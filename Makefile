@@ -2,7 +2,7 @@
 # Backend / vision / dashboard stay on the host. See docs/cli.md.
 # Python gate: `make check` (ruff + pytest). See docs/testing.md.
 # SIH and Gazebo both use host networking — start targets tear the other down first.
-.PHONY: sitl sitl-down sitl-gz sitl-gz-down smoke-video inbox-frames promote-inbox app vision backend backend-gz dashboard accept down test lint fmt check
+.PHONY: sitl sitl-down sitl-gz sitl-gz-down smoke-video inbox-frames promote-inbox app vision backend backend-gz dashboard accept down test lint fmt check agent-rules
 
 smoke-video: media/smoke.mp4
 
@@ -59,6 +59,10 @@ fmt:
 test:
 	uv run pytest -q
 
+agent-rules:
+	uv run python scripts/sync_agent_rules.py
+
 check: lint
 	uv run ruff format --check src tests scripts
 	uv run pytest -q
+	uv run python scripts/sync_agent_rules.py --check

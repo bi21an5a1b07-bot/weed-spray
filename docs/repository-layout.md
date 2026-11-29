@@ -6,11 +6,15 @@ drone_control/
   mise.toml                 # pin python 3.11, uv, node 26, github-cli 2
   pyproject.toml            # uv package + [tool.ruff] + pytest
   GROK.md                   # Grok Build instructions (read this)
-  AGENTS.md                 # Cursor / agent entry point (pointer to GROK.md + skills/agents)
-  .cursor/
+  AGENTS.md                 # shared always-on gate (Cursor / Codex / …)
+  CLAUDE.md / GEMINI.md     # thin Claude / Gemini entry points
+  .agents/                  # SINGLE SOURCE OF TRUTH for skills/agents/rules
     skills/                 # Build + research + factory (incl. formal/bombadil/release)
     agents/                 # Build + research (weeds/px4/parts/faa/…) + factory roles
-    rules/                  # path-glob .mdc + factory-inner-loop
+    rules/                  # shared path-glob rule bodies
+  .cursor/ .claude/ .gemini/ .grok/ .codex/
+                            # thin adapters (symlinks + generated rules)
+  docs/agent-tooling.md     # multi-tool discovery map
   docs/software-factory.md  # Poteto-pyramid factory
   docs/feature-map.md       # operator feature map
   docs/release-factory.md   # release outer loop + merge policy

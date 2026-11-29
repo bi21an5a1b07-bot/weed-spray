@@ -20,6 +20,7 @@ Start at the repo [`README.md`](../README.md). Normative product rules live in `
 | [CLI and Makefile](cli.md) | `uv run` entries and `make` targets |
 | [Dashboard](dashboard.md) | Vite UI on `:8080` |
 | [Repository layout](repository-layout.md) | Tree of the git repo |
+| [Agent tooling](agent-tooling.md) | Shared `.agents/` layout for Cursor / Grok / Gemini / Codex / Claude |
 | [Environment](environment.md) | `WEED_*` settings |
 | [Software factory](software-factory.md) | Poteto-pyramid Cursor factory |
 | [Feature map](feature-map.md) | Operator features for agent verification |
