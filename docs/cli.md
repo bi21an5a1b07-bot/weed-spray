@@ -1,8 +1,10 @@
 # CLI, Makefile, justfile, and package scripts
 
-Host tools (Python 3.11, uv, Node 26, github-cli 2, just) are pinned in `mise.toml`. After clone: `mise trust && mise install && mise run install`. Use `mise exec -- gh` to file unexpected SITL accept failures.
+Host tools (Python 3.11, uv, Node 26, github-cli 2, just, worktrunk) are pinned in `mise.toml`. After clone: `mise trust && mise install && mise run install`. Use `mise exec -- gh` to file unexpected SITL accept failures.
 
-Prefer **`just <recipe>`** for day-to-day host work (`just` lists recipes). The [justfile](../justfile) wraps Makefile targets and adds a few human helpers (`apps`, `verify`, `train`, `bot-files`). Compose project names and SIH/Gazebo teardown order stay defined in the Makefile.
+Prefer **`just <recipe>`** for day-to-day host work (`just` lists recipes). The [justfile](../justfile) wraps Makefile targets and adds a few human helpers (`apps`, `verify`, `train`, `bot-files`, `wt-*`). Compose project names and SIH/Gazebo teardown order stay defined in the Makefile.
+
+Git worktrees: [Worktrunk](https://worktrunk.dev/) (`wt`) — project config [`.config/wt.toml`](../.config/wt.toml), guide [worktrunk.md](worktrunk.md).
 
 Python entry points are declared in `pyproject.toml` `[project.scripts]`. After `uv sync` they are available as `uv run <name>`.
 
@@ -35,6 +37,8 @@ Run from the repo root. `just` (no args) lists recipes with one-line description
 | Recipe | Action |
 |---|---|
 | `just install` | `mise run install` (uv + dashboard npm) |
+| `just wt-list` / `wt-config` / `wt-shell-install` | Worktrunk list / config show / shell hook |
+| `just wt-new branch=…` / `wt-switch branch=…` / `wt-remove` | Create, switch, remove worktrees via `wt` |
 | `just sitl` / `sitl-gz` / `down` | Same as the matching `make` targets |
 | `just apps` | Print the three host commands to run after SITL |
 | `just backend` / `backend-gz` / `vision` / `dashboard` | Host apps |

@@ -28,6 +28,7 @@ Follow [`GROK.md`](GROK.md) for this repository. That file is the Grok Build ins
 | [`.agents/rules/`](.agents/rules/) | **Canonical** path-scoped rule bodies |
 | [`.cursor/`](.cursor/), [`.claude/`](.claude/), [`.gemini/`](.gemini/), [`.grok/`](.grok/), [`.codex/`](.codex/) | Thin adapters (symlinks + generated rules) |
 | [`docs/factory.md`](docs/factory.md) | Developer how-to for factory features |
+| [`docs/worktrunk.md`](docs/worktrunk.md) / [`.config/wt.toml`](.config/wt.toml) | Worktrunk worktree workflow (`wt`) |
 | [`docs/software-factory.md`](docs/software-factory.md) | Poteto-pyramid factory (inner/outer loop) |
 | [`docs/feature-map.md`](docs/feature-map.md) | Operator feature map for verification |
 | [`docs/release-factory.md`](docs/release-factory.md) | Release trigger + auto-merge allow/deny |

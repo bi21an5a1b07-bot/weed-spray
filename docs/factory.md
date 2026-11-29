@@ -2,7 +2,7 @@
 
 Practical guide for humans (and the agents they drive) who ship WeedSpray changes with the factory tooling. Theory and policy live in [software-factory.md](software-factory.md) and [release-factory.md](release-factory.md). This page is the **how**.
 
-Product and safety still win: human confirm before every spray; inject is not confirm; do not invent PX4 params; SIH local `z` is not AGL. See [`GROK.md`](../GROK.md) and [`AGENTS.md`](../AGENTS.md).
+Do feature work in a **Worktrunk worktree**, not on `master` in place — [worktrunk.md](worktrunk.md) (`wt switch -c …`). Product and safety still win: human confirm before every spray; inject is not confirm; do not invent PX4 params; SIH local `z` is not AGL. See [`GROK.md`](../GROK.md) and [`AGENTS.md`](../AGENTS.md).
 
 ## What you get
 

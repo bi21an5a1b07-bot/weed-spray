@@ -1,6 +1,7 @@
 # Host shortcuts for weed-spray. Run `just` to list recipes.
 # Compose details stay in the Makefile; this file is the human-facing entry.
-# Host tools: `mise trust && mise install` (pins just, python, uv, node, gh).
+# Host tools: `mise trust && mise install` (pins just, worktrunk/wt, python, uv, node, gh).
+# Worktrees: docs/worktrunk.md and .config/wt.toml (https://worktrunk.dev/).
 
 set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
@@ -11,6 +12,34 @@ default:
 # Sync uv extras + dashboard npm (run after mise install)
 install:
     mise run install
+
+# --- Worktrunk (git worktrees) -----------------------------------------------
+
+# List worktrees with Worktrunk status
+wt-list:
+    wt list
+
+# Show Worktrunk config paths and project identifier
+wt-config:
+    wt config show
+
+# Create a new branch + worktree (shell integration cds; else cd into the printed path)
+# Example: just wt-new branch=feat/my-change
+wt-new branch:
+    wt switch --create {{branch}}
+
+# Switch to an existing branch worktree
+# Example: just wt-switch branch=master
+wt-switch branch:
+    wt switch {{branch}}
+
+# Remove the current worktree/branch (after merge); confirm with Worktrunk prompts
+wt-remove:
+    wt remove
+
+# One-time per machine: shell hook so `wt switch` can change directories
+wt-shell-install:
+    wt config shell install
 
 # --- SITL / Docker -----------------------------------------------------------
 

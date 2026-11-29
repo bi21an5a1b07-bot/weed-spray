@@ -1,0 +1,53 @@
+#:schema https://worktrunk.dev/schema/project-config.json
+# Worktrunk project config — https://worktrunk.dev/
+# Shared across worktrees. Path layout for this bare clone lives in *user* config
+# (see docs/worktrunk.md); hooks and aliases stay here.
+
+# Install host tools then Python/npm deps when creating a worktree.
+[[pre-start]]
+tools = "mise trust && mise install"
+
+[[pre-start]]
+deps = "just install"
+
+# Gate Worktrunk commits / merges the same way as CI.
+[pre-commit]
+check = "just check"
+
+[pre-merge]
+check = "just check"
+
+# Dashboard default bind (one listener per machine; do not hash_port without
+# changing Vite strictPort). Dim in `wt list` when nothing is listening.
+[list]
+url = "http://127.0.0.1:8080"
+
+[forge]
+platform = "github"
+
+[commit.generation]
+template-append = """
+- Prefer conventional commits (feat:, fix:, docs:, …).
+- Never invent PX4 params; human confirm before every spray; select ≠ confirm.
+- When operator-visible, mention feature-map IDs (F1–F14) from docs/feature-map.md.
+"""
+
+# Convenience aliases: `wt check`, `wt apps`, …
+[aliases]
+check = "just check"
+verify = "just verify"
+apps = "just apps"
+sitl = "just sitl"
+down = "just down"
+accept = "just accept"
+
+# Large / machine-local paths not worth copying into new worktrees.
+[step.copy-ignored]
+exclude = [
+  "var/",
+  "media/*.mp4",
+  "media/*.MOV",
+  "weeds/inbox/",
+  ".venv/",
+  "dashboard/node_modules/",
+]

@@ -22,6 +22,7 @@ Start at the repo [`README.md`](../README.md). Normative product rules live in `
 | [Repository layout](repository-layout.md) | Tree of the git repo |
 | [Agent tooling](agent-tooling.md) | Shared `.agents/` layout for Cursor / Grok / Gemini / Codex / Claude |
 | [Environment](environment.md) | `WEED_*` settings |
+| [Worktrunk](worktrunk.md) | Bare clone worktrees via `wt` (`.config/wt.toml`) |
 | [Factory (developer guide)](factory.md) | How to use inner/outer loop, skills, and verify |
 | [Software factory](software-factory.md) | Poteto-pyramid Cursor factory |
 | [Feature map](feature-map.md) | Operator features for agent verification |

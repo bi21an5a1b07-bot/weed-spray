@@ -16,11 +16,13 @@ drone_control/
                             # thin adapters (symlinks + generated rules)
   docs/agent-tooling.md     # multi-tool discovery map
   docs/factory.md           # developer guide to factory features
+  docs/worktrunk.md         # Worktrunk bare-worktree workflow
   docs/software-factory.md  # Poteto-pyramid factory
   docs/feature-map.md       # operator feature map
   docs/release-factory.md   # release outer loop + merge policy
   docs/formal-verification.md
   docs/bombadil.md
+  .config/wt.toml           # Worktrunk project hooks / aliases (committed)
   formal/                   # TLA+ / Lean scaffolding (not in make check yet)
   justfile                  # human-facing recipes (wraps Makefile + helpers)
   Makefile                  # sitl / backend / vision / dashboard / accept / lint / check
