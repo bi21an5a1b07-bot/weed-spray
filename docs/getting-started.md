@@ -6,15 +6,15 @@
 - Host `ffmpeg` (apt) for `make smoke-video`; compose already ships a static ffmpeg for RTSP
 - Optional: NVIDIA GPU for later YOLO training (`uv sync --extra yolo`)
 
-mise pins **Python 3.11**, **uv**, **Node 26**, and **github-cli 2** in `mise.toml`. It does **not** install FastAPI/MAVSDK (those are `uv sync`) or React (those are `npm install` in `dashboard/`). Docker is a host daemon, not a mise tool.
+mise pins **Python 3.11**, **uv**, **Node 26**, **github-cli 2**, and **just** in `mise.toml`. It does **not** install FastAPI/MAVSDK (those are `uv sync`) or React (those are `npm install` in `dashboard/`). Docker is a host daemon, not a mise tool. Day-to-day host commands: `just` (see [cli.md](cli.md)).
 
 ## Install
 
 ```bash
 cd /home/behmann/src/grok/drone_control
 mise trust
-mise install              # python 3.11, uv, node 26
-mise run install          # uv sync --extra dev + dashboard npm
+mise install              # python 3.11, uv, node 26, just, …
+just install              # uv sync --extra dev + dashboard npm
 ```
 
 Without mise, the same Python/Node work is `uv sync --extra dev` and `(cd dashboard && npm install)` if those tools are already on PATH.
@@ -22,11 +22,12 @@ Without mise, the same Python/Node work is `uv sync --extra dev` and `(cd dashbo
 ## SITL (software-in-the-loop)
 
 ```bash
-make sitl                 # default: PX4 SIH + MediaMTX + ffmpeg file RTSP
-# make sitl-gz            # opt-in Gazebo gz_x500_lidar_down (issue #19; see sitl.md)
-uv run weed-spray-vision  # injector :8090
-uv run weed-spray         # backend  :8000
-(cd dashboard && npm run dev)  # UI :8080
+just sitl                 # default: PX4 SIH + MediaMTX + ffmpeg file RTSP
+just apps                 # prints the three host commands below
+# just sitl-gz            # opt-in Gazebo gz_x500_lidar_down (issue #19; see sitl.md)
+just vision               # injector :8090
+just backend              # GCS API  :8000  (just backend-gz with sitl-gz)
+just dashboard            # UI       :8080
 ```
 
 Open http://127.0.0.1:8080
@@ -42,9 +43,9 @@ Open http://127.0.0.1:8080
 ## Tests
 
 ```bash
-uv run pytest -q          # unit + API integration (fake vehicle, no PX4)
-make check                # ruff lint + format --check + pytest
-uv run weed-spray-accept  # live 10-step loop.md grade (needs SITL + apps)
+just test                 # unit + API integration (fake vehicle, no PX4)
+just check                # ruff lint + format --check + pytest
+just accept               # live 10-step loop.md grade (needs SITL + apps)
 ```
 
 See [testing.md](testing.md). Commands: [cli.md](cli.md). Function map: [code-reference.md](code-reference.md).

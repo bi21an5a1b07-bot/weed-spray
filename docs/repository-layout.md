@@ -15,12 +15,14 @@ drone_control/
   .cursor/ .claude/ .gemini/ .grok/ .codex/
                             # thin adapters (symlinks + generated rules)
   docs/agent-tooling.md     # multi-tool discovery map
+  docs/factory.md           # developer guide to factory features
   docs/software-factory.md  # Poteto-pyramid factory
   docs/feature-map.md       # operator feature map
   docs/release-factory.md   # release outer loop + merge policy
   docs/formal-verification.md
   docs/bombadil.md
   formal/                   # TLA+ / Lean scaffolding (not in make check yet)
+  justfile                  # human-facing recipes (wraps Makefile + helpers)
   Makefile                  # sitl / backend / vision / dashboard / accept / lint / check
   README.md                 # project front door (what, run, safety)
   docs/                     # this documentation
