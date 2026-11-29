@@ -1,6 +1,10 @@
-# CLI, Makefile, and package scripts
+# CLI, Makefile, justfile, and package scripts
 
-Host tools (Python 3.11, uv, Node 26, github-cli 2) are pinned in `mise.toml`. After clone: `mise trust && mise install && mise run install`. Use `mise exec -- gh` to file unexpected SITL accept failures.
+Host tools (Python 3.11, uv, Node 26, github-cli 2, just, worktrunk) are pinned in `mise.toml`. After clone: `mise trust && mise install && mise run install`. Use `mise exec -- gh` to file unexpected SITL accept failures.
+
+Prefer **`just <recipe>`** for day-to-day host work (`just` lists recipes). The [justfile](../justfile) wraps Makefile targets and adds a few human helpers (`apps`, `verify`, `train`, `bot-files`, `wt-*`). Compose project names and SIH/Gazebo teardown order stay defined in the Makefile.
+
+Git worktrees: [Worktrunk](https://worktrunk.dev/) (`wt`) — project config [`.config/wt.toml`](../.config/wt.toml), guide [worktrunk.md](worktrunk.md).
 
 Python entry points are declared in `pyproject.toml` `[project.scripts]`. After `uv sync` they are available as `uv run <name>`.
 
@@ -26,9 +30,31 @@ User crontab (`*/15`) runs `scripts/bot_files_cron.sh` on this WSL box — hash 
 
 Train flags: `--device` (default `0`), `--epochs` (50), `--imgsz` (640), `--model` (`yolov8n.pt`). Requires `uv sync --extra yolo`.
 
+## justfile
+
+Run from the repo root. `just` (no args) lists recipes with one-line descriptions.
+
+| Recipe | Action |
+|---|---|
+| `just install` | `mise run install` (uv + dashboard npm) |
+| `just wt-list` / `wt-config` / `wt-shell-install` | Worktrunk list / config show / shell hook |
+| `just wt-new branch=…` / `wt-switch branch=…` / `wt-remove` | Create, switch, remove worktrees via `wt` |
+| `just wt-merged branch=…` | After PR merge: ff-pull `master` worktree + `wt remove` feature branch |
+| `just sitl` / `sitl-gz` / `down` | Same as the matching `make` targets |
+| `just apps` | Print the three host commands to run after SITL |
+| `just backend` / `backend-gz` / `vision` / `dashboard` | Host apps |
+| `just check` / `just verify` | CI-style gate (`make check`); `verify` is an alias |
+| `just lint` / `fmt` / `test` / `accept` | Same as Makefile |
+| `just inbox-frames` / `promote-inbox` | Dataset helpers |
+| `just train-sources` / `train` | List sources / YOLO train |
+| `just agent-rules` / `agent-rules-check` | Sync / stale-check generated rules |
+| `just bot-files` / `bot-files-commit` | `bot_files/` delta detect / snapshot |
+| `just dashboard-build` | `npm run build` in `dashboard/` |
+| `just smoke-video` | Ensure `media/smoke.mp4` |
+
 ## Makefile
 
-Run from the repo root. `.PHONY` targets:
+Run from the repo root. `.PHONY` targets (also reachable via `just`):
 
 | Target | Action |
 |---|---|
@@ -49,6 +75,7 @@ Run from the repo root. `.PHONY` targets:
 | `make lint` | `uv run ruff check src tests` |
 | `make fmt` | `uv run ruff format src tests` |
 | `make check` | ruff check + format `--check` + pytest |
+| `make agent-rules` | Sync `.agents/rules` → vendor adapters |
 
 `make sitl` builds smoke if missing, then tears Gazebo (`sitl-gz-down`), then starts PX4 SIH + MediaMTX + the ffmpeg publisher (`-p weed-spray-sih`). `make sitl-gz` tears SIH (`sitl-down`), then starts opt-in Gazebo + MediaMTX (`sitl/mediamtx-gazebo.yml`: `udp+rtp` + H264 PT 96 `rtpSDP`; `-p weed-spray-gz`; no `cam-bridge`, no smoke.mp4). Compose `name:` / `-p` isolate the stacks so one profile’s `down` cannot tear the other. Both are host-network — do not run together. Backend, vision, and dashboard stay on the host. See [sitl.md](sitl.md).
 

@@ -15,6 +15,7 @@ Follow [`GROK.md`](GROK.md) for this repository. That file is the Grok Build ins
 - Obsidian: follow the vault-root `Grok.md`. Problem/solution inbox is `1 - Rough Notes`.
 - Prefer promoting agent corrections into **deterministic checks** (see [`docs/software-factory.md`](docs/software-factory.md)) over growing this file.
 - Release factory auto-merge never covers pump/confirm/Offboard/PX4 safety paths ([`docs/release-factory.md`](docs/release-factory.md)).
+- **Never edit on `master`.** All code changes happen on a properly named Worktrunk worktree (`feat/` / `fix/` / `docs/` / `chore/` / …). After a PR merges: ff-pull the `master` worktree and delete the feature worktree (`just wt-merged branch=…`) — see [`docs/worktrunk.md`](docs/worktrunk.md) and rule `worktrees`.
 
 ## Shared layout (single source of truth)
 
@@ -27,6 +28,8 @@ Follow [`GROK.md`](GROK.md) for this repository. That file is the Grok Build ins
 | [`.agents/agents/`](.agents/agents/) | **Canonical** Task / subagent prompts |
 | [`.agents/rules/`](.agents/rules/) | **Canonical** path-scoped rule bodies |
 | [`.cursor/`](.cursor/), [`.claude/`](.claude/), [`.gemini/`](.gemini/), [`.grok/`](.grok/), [`.codex/`](.codex/) | Thin adapters (symlinks + generated rules) |
+| [`docs/factory.md`](docs/factory.md) | Developer how-to for factory features |
+| [`docs/worktrunk.md`](docs/worktrunk.md) / [`.config/wt.toml`](.config/wt.toml) | Worktrunk worktree workflow (`wt`) |
 | [`docs/software-factory.md`](docs/software-factory.md) | Poteto-pyramid factory (inner/outer loop) |
 | [`docs/feature-map.md`](docs/feature-map.md) | Operator feature map for verification |
 | [`docs/release-factory.md`](docs/release-factory.md) | Release trigger + auto-merge allow/deny |
@@ -98,5 +101,6 @@ Read product/safety specs in [`agent_prompts/_shared/`](agent_prompts/_shared/) 
 | `dashboard` | `dashboard/**` |
 | `px4-contracts` | `bot_files/px4_*.md`, `px4/**`, vehicle/harness |
 | `factory-inner-loop` | Correcting agents / reviewing agent PRs |
+| `worktrees` | Always — never edit on `master`; post-merge pull + delete feature worktree |
 
 Do not start unless asked: YOLO training, companion Pi image, live accept against PX4, wiki ingest, Gazebo lidar profile, Bombadil/TLC/Lean host installs, release auto-merge outside the allowlist.

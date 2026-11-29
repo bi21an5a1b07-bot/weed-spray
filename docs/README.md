@@ -17,11 +17,13 @@ Start at the repo [`README.md`](../README.md). Normative product rules live in `
 | [Safety](safety.md) | Confirm, RC, failsafes, FAA notes |
 | [Testing](testing.md) | Ruff, pytest, live `weed-spray-accept` |
 | [Code reference](code-reference.md) | Every module and function |
-| [CLI and Makefile](cli.md) | `uv run` entries and `make` targets |
+| [CLI, justfile, and Makefile](cli.md) | `just` recipes, `uv run` entries, `make` targets |
 | [Dashboard](dashboard.md) | Vite UI on `:8080` |
 | [Repository layout](repository-layout.md) | Tree of the git repo |
 | [Agent tooling](agent-tooling.md) | Shared `.agents/` layout for Cursor / Grok / Gemini / Codex / Claude |
 | [Environment](environment.md) | `WEED_*` settings |
+| [Worktrunk](worktrunk.md) | Bare clone worktrees via `wt` (`.config/wt.toml`) |
+| [Factory (developer guide)](factory.md) | How to use inner/outer loop, skills, and verify |
 | [Software factory](software-factory.md) | Poteto-pyramid Cursor factory |
 | [Feature map](feature-map.md) | Operator features for agent verification |
 | [Release factory](release-factory.md) | Release trigger + auto-merge allow/deny |

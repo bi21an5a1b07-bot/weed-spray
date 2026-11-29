@@ -2,6 +2,8 @@
 
 WeedSpray’s Cursor Project scaffolding follows Lauren Tan’s “Poteto pyramid” / software-factory model ([AI Engineer CODE 2026 talk](https://ai.engineer/code/2026/talks/lauren-tan)): invest in trust so agents can verify their own work **before** automating an outer loop. Hobby backyard GCS — not SpaceXSI scale. Product and safety still win: [`GROK.md`](../GROK.md), [`AGENTS.md`](../AGENTS.md), [`agent_prompts/_shared/SAFETY.md`](../agent_prompts/_shared/SAFETY.md). Human confirm before every spray. Do not invent PX4 params.
 
+**Developer how-to:** [factory.md](factory.md) (day-to-day loop, skills, verify menu, release checklist).
+
 ## Poteto pyramid → WeedSpray
 
 | Layer (wide → tip) | What Tan invests in | WeedSpray |

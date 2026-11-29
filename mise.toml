@@ -1,5 +1,7 @@
 # Dev tools for weed-spray. https://mise.jdx.dev/walkthrough.html
 # Install: mise trust && mise install
+# Day-to-day host commands: just (see justfile / docs/cli.md).
+# Worktrees: worktrunk / wt (see docs/worktrunk.md and .config/wt.toml).
 # Python packages stay in uv (pyproject.toml). npm packages stay in dashboard/.
 # Docker is a host service, not a mise tool.
 
@@ -10,6 +12,8 @@ python = "3.11"
 uv = "latest"
 node = "26"
 github-cli = "2"
+just = "latest"
+worktrunk = "latest"
 
 [settings]
 python.uv_venv_auto = "source"
